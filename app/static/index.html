@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153a35">
+  <title>لوحة التحكم | HRmini</title>
+  <link rel="stylesheet" href="/static/dashboard.css">
+  <script src="/static/dashboard.js" defer></script>
+  <script src="/static/records.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="HRmini - الرئيسية">
+        <span class="brand-mark" aria-hidden="true">h<span>.</span></span>
+        <span><strong>HRmini</strong><small>إدارة الموارد البشرية</small></span>
+      </a>
+      <div class="nav-label">القائمة الرئيسية</div>
+      <nav class="navigation" aria-label="التنقل الرئيسي">
+        <a href="#overview"><span class="nav-icon" aria-hidden="true">◫</span> نظرة عامة</a>
+        <a href="#departments"><span class="nav-icon" aria-hidden="true">▦</span> الأقسام</a>
+        <a href="#employees"><span class="nav-icon" aria-hidden="true">♙</span> الموظفون</a>
+        <a href="#leaves"><span class="nav-icon" aria-hidden="true">◷</span> الإجازات</a>
+        <a href="#attendance"><span class="nav-icon" aria-hidden="true">◴</span> الحضور والانصراف</a>
+        <a href="#educations"><span class="nav-icon" aria-hidden="true">◇</span> التحصيل الدراسي</a>
+        <a href="#projects"><span class="nav-icon" aria-hidden="true">▤</span> المشاريع</a>
+        <a href="#activities"><span class="nav-icon" aria-hidden="true">✦</span> النشاطات</a>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="footer-icon" aria-hidden="true">✦</span>
+        <div><strong>مساحة عملك</strong><p>كل ما تحتاجه لإدارة فريقك في مكان واحد.</p></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb"><span>مساحة العمل</span><span aria-hidden="true"> / </span><strong>لوحة التحكم</strong></div>
+        <a class="api-link" href="/docs">توثيق API <span aria-hidden="true">↗</span></a>
+      </header>
+
+      <div class="content">
+        <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+        <section id="overview" class="section overview">
+          <div class="welcome-row">
+            <div>
+              <span class="eyebrow"><span class="status-dot"></span> لوحة الموارد البشرية</span>
+              <h1>أهلاً بك في مساحة عملك <span aria-hidden="true">✳</span></h1>
+              <p class="subtitle">نظرة شاملة على فريقك وأقسامك، بكل بساطة.</p>
+            </div>
+            <div class="welcome-badge" aria-hidden="true"><span>HR</span><small>فريقك، بتنظيم أفضل</small></div>
+          </div>
+
+          <div class="stats" aria-label="ملخص البيانات">
+            <a class="stat-card" href="#departments">
+              <div class="stat-top"><span class="stat-icon mint" aria-hidden="true">▦</span><span class="stat-note">هيكل المؤسسة</span></div>
+              <p>إجمالي الأقسام</p>
+              <strong id="department-count">—</strong>
+              <span class="stat-caption">قسم مسجل</span>
+            </a>
+            <a class="stat-card" href="#employees">
+              <div class="stat-top"><span class="stat-icon peach" aria-hidden="true">♙</span><span class="stat-note">فريق العمل</span></div>
+              <p>إجمالي الموظفين</p>
+              <strong id="employee-count">—</strong>
+              <span class="stat-caption">موظف مسجل</span>
+            </a>
+            <a class="stat-card" href="#leaves"><div class="stat-top"><span class="stat-icon mint" aria-hidden="true">◷</span></div><p>الإجازات</p><strong id="leaves-count">—</strong><span class="stat-caption">سجل</span></a>
+            <a class="stat-card" href="#attendance"><div class="stat-top"><span class="stat-icon peach" aria-hidden="true">◴</span></div><p>الحضور والانصراف</p><strong id="attendance-count">—</strong><span class="stat-caption">سجل</span></a>
+            <a class="stat-card" href="#educations"><div class="stat-top"><span class="stat-icon mint" aria-hidden="true">◇</span></div><p>التحصيل الدراسي</p><strong id="educations-count">—</strong><span class="stat-caption">سجل</span></a>
+            <a class="stat-card" href="#projects"><div class="stat-top"><span class="stat-icon peach" aria-hidden="true">▤</span></div><p>المشاريع</p><strong id="projects-count">—</strong><span class="stat-caption">سجل</span></a>
+            <a class="stat-card" href="#activities"><div class="stat-top"><span class="stat-icon mint" aria-hidden="true">✦</span></div><p>النشاطات</p><strong id="activities-count">—</strong><span class="stat-caption">سجل</span></a>
+          </div>
+        </section>
+
+        <section id="departments" class="section" hidden>
+          <div class="section-heading">
+            <div><span class="section-kicker">هيكل المؤسسة</span><h2>الأقسام</h2><p>أضف أقسام المؤسسة واستعرضها من مكان واحد.</p></div>
+          </div>
+          <div class="department-layout">
+            <div class="panel department-list-panel">
+              <div class="panel-heading"><div><h3>جميع الأقسام</h3><p>قائمة الأقسام المسجلة</p></div><span class="panel-icon" aria-hidden="true">▦</span></div>
+              <div id="department-list" class="department-list" aria-live="polite"><p class="empty-state">جارٍ تحميل الأقسام...</p></div>
+            </div>
+            <div class="panel form-panel">
+              <div class="panel-heading"><div><h3>إضافة قسم جديد</h3><p>أدخل بيانات القسم للبدء</p></div><span class="panel-icon" aria-hidden="true">＋</span></div>
+              <form id="department-form">
+                <label for="department-name-ar">اسم القسم بالعربية</label>
+                <input id="department-name-ar" name="name_ar" required maxlength="255" placeholder="مثال: الموارد البشرية">
+                <label for="department-name-en">اسم القسم بالإنجليزية</label>
+                <input id="department-name-en" name="name_en" required maxlength="255" placeholder="Human Resources" dir="auto">
+                <label for="department-code">رمز القسم</label>
+                <input id="department-code" name="code" required maxlength="100" placeholder="HR" dir="auto">
+                <button class="button button-primary full-width" type="submit" disabled><span aria-hidden="true">＋</span> إضافة القسم</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <section id="employees" class="section" hidden>
+          <div class="section-heading employee-heading">
+            <div><span class="section-kicker">فريق العمل</span><h2>الموظفون</h2><p>تابع بيانات فريقك وأدرها بسهولة.</p></div>
+            <button id="add-employee" class="button button-primary" type="button" disabled><span aria-hidden="true">＋</span> إضافة موظف</button>
+          </div>
+          <div class="panel employees-panel">
+            <div class="table-toolbar">
+              <div><h3>قائمة الموظفين</h3><p>جميع موظفي المؤسسة في مكان واحد</p></div>
+              <label class="search" for="employee-search"><span aria-hidden="true">⌕</span><span class="sr-only">البحث عن موظف</span><input id="employee-search" type="search" placeholder="ابحث عن موظف أو قسم..."></label>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>الموظف</th><th>الرقم الوظيفي</th><th>القسم</th><th>المسمى الوظيفي</th><th>التواصل</th><th>الحالة</th><th><span class="sr-only">الإجراءات</span></th></tr></thead>
+                <tbody id="employee-rows"></tbody>
+              </table>
+              <p id="employee-empty" class="empty-state" aria-live="polite">جارٍ تحميل الموظفين...</p>
+            </div>
+            <div class="table-footer"><span id="employee-result-count">—</span><span>HRmini · إدارة أسهل لفريق أفضل</span></div>
+          </div>
+        </section>
+        <section id="leaves" class="section record-section" hidden></section>
+        <section id="attendance" class="section record-section" hidden></section>
+        <section id="educations" class="section record-section" hidden></section>
+        <section id="projects" class="section record-section" hidden></section>
+        <section id="activities" class="section record-section" hidden></section>
+        <footer class="page-footer"><span>HRmini © إدارة الموارد البشرية</span><span>صُنع لتنظيم يوم عملك <span aria-hidden="true">✦</span></span></footer>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="employee-dialog" aria-labelledby="employee-dialog-title">
+    <form id="employee-form">
+      <div class="dialog-heading">
+        <div><span class="section-kicker">بيانات الموظف</span><h2 id="employee-dialog-title">إضافة موظف</h2><p>يرجى تعبئة جميع الحقول أدناه.</p></div>
+        <button id="close-dialog" class="icon-button" type="button" aria-label="إغلاق">×</button>
+      </div>
+      <div id="employee-form-error" class="form-error" role="alert" hidden></div>
+      <div class="form-grid">
+        <div><label for="employee-name">الاسم الكامل بالعربية</label><input id="employee-name" name="full_name_ar" required maxlength="255" placeholder="الاسم الكامل"></div>
+        <div><label for="employee-code">الرقم الوظيفي</label><input id="employee-code" name="employee_code" required maxlength="100" placeholder="EMP-001" dir="auto"></div>
+        <div><label for="employee-email">البريد الإلكتروني</label><input id="employee-email" name="email" type="email" required maxlength="255" placeholder="name@example.com" dir="auto"></div>
+        <div><label for="employee-phone">رقم الهاتف</label><input id="employee-phone" name="phone" type="tel" required maxlength="50" placeholder="رقم الهاتف" dir="auto"></div>
+        <div><label for="employee-department">القسم</label><select id="employee-department" name="department_id" required></select></div>
+        <div><label for="employee-title">المسمى الوظيفي</label><input id="employee-title" name="job_title" required maxlength="255" placeholder="المسمى الوظيفي"></div>
+        <div><label for="employee-status">الحالة</label><select id="employee-status" name="status" required><option value="active">على رأس العمل</option><option value="on_leave">في إجازة</option><option value="inactive">غير نشط</option></select></div>
+      </div>
+      <div class="dialog-actions"><button class="button button-primary" type="submit">حفظ البيانات</button><button id="cancel-dialog" class="button button-secondary" type="button">إلغاء</button></div>
+    </form>
+  </dialog>
+  <dialog id="record-dialog" aria-labelledby="record-dialog-title">
+    <form id="record-form">
+      <div class="dialog-heading">
+        <div><span class="section-kicker">بيانات السجل</span><h2 id="record-dialog-title"></h2><p>الحقول الاختيارية موضحة أدناه.</p></div>
+        <button id="record-close" class="icon-button" type="button" aria-label="إغلاق">×</button>
+      </div>
+      <div id="record-form-error" class="form-error" role="alert" hidden></div>
+      <div id="record-fields" class="form-grid"></div>
+      <div class="dialog-actions"><button class="button button-primary" type="submit">حفظ البيانات</button><button id="record-cancel" class="button button-secondary" type="button">إلغاء</button></div>
+    </form>
+  </dialog>
+  <template id="record-section-template">
+    <div class="section-heading employee-heading">
+      <div><span class="section-kicker">سجلات الموظفين</span><h2 data-role="heading"></h2><p data-role="description"></p></div>
+      <button data-role="add" class="button button-primary" type="button" disabled><span aria-hidden="true">＋</span> إضافة سجل</button>
+    </div>
+    <p data-role="hint" class="module-hint" hidden></p>
+    <div class="panel employees-panel">
+      <div class="table-toolbar">
+        <div><h3 data-role="table-title"></h3><p>استعرض السجلات وابحث فيها</p></div>
+        <label class="search"><span aria-hidden="true">⌕</span><span class="sr-only" data-role="search-label"></span><input data-role="search" type="search" placeholder="ابحث في السجلات..."></label>
+      </div>
+      <div class="table-wrap">
+        <table><thead><tr data-role="headers"></tr></thead><tbody data-role="rows"></tbody></table>
+        <p data-role="empty" class="empty-state" aria-live="polite">جارٍ تحميل السجلات...</p>
+      </div>
+      <div class="table-footer"><span data-role="count">—</span><span>HRmini · سجلات الموظفين</span></div>
+    </div>
+  </template>
+</body>
+</html>
